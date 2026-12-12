@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kiln tests</title>
+<style>
+  body { background: #0e1014; color: #d7dae0; font: 13px/1.6 ui-monospace, Consolas, monospace; padding: 20px; }
+  .ok { color: #5fd08a; } .bad { color: #ff5d6c; } .dim { color: #7d8594; }
+  h1 { font-size: 16px; }
+</style>
+</head>
+<body>
+<h1>Kiln test suite</h1>
+<div id="summary"></div>
+<div id="list"></div>
+<script src="../kiln.js"></script>
+<script src="../examples.js"></script>
+<script src="cases.js"></script>
+<script src="runner.js"></script>
+<script>
+  const results = runKilnTests(Kiln, KILN_TESTS, KILN_EXAMPLES);
+  const passed = results.filter((r) => r.ok).length;
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  document.getElementById("summary").innerHTML =
+    `<p class="${passed === results.length ? "ok" : "bad"}">${passed} / ${results.length} passed</p>`;
+  document.getElementById("list").innerHTML = results.map((r) =>
+    `<div><span class="${r.ok ? "ok" : "bad"}">${r.ok ? "✓" : "✖"}</span> ${esc(r.name)} <span class="dim">${esc(r.detail)}</span></div>`).join("");
+  window.kilnTestResults = { passed, total: results.length, failed: results.filter((r) => !r.ok) };
+</script>
+</body>
+</html>

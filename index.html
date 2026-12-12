@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln — a tiny typed language that compiles to WebAssembly in your browser</title>
+<meta name="description" content="A statically typed language with a hand-written compiler that emits raw WebAssembly bytes. Hover any byte to see which source character produced it. Zero dependencies.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">◆ kiln</span>
+    <span class="tag">source → tokens → AST → types → <b>raw .wasm bytes</b>, in your browser, zero dependencies</span>
+  </div>
+  <div class="controls">
+    <select id="examples" title="Example programs"></select>
+    <button id="run" class="primary" title="Compile to WebAssembly and run (Ctrl+Enter)">▶ Run</button>
+    <button id="interp" title="Run the same program on the tree-walking reference interpreter">Interpret</button>
+    <button id="stop" disabled title="Terminate the running program">■ Stop</button>
+    <button id="share" title="Copy a link containing this program">Share</button>
+    <button id="download" title="Download the compiled module">.wasm ⤓</button>
+    <a class="gh" href="https://github.com/tochpita/kiln" id="ghlink" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<div id="pipeline" class="pipeline"></div>
+
+<main>
+  <section class="left">
+    <div class="editor">
+      <div class="gutter" id="gutter"></div>
+      <div class="code-wrap">
+        <pre id="hl" aria-hidden="true"></pre>
+        <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Kiln source code"></textarea>
+      </div>
+    </div>
+    <div id="status" class="status"></div>
+  </section>
+
+  <section class="right">
+    <nav class="tabs" id="tabs">
+      <button data-tab="output" class="active">Output</button>
+      <button data-tab="wat">WAT</button>
+      <button data-tab="binary">Binary</button>
+      <button data-tab="ast">AST</button>
+      <button data-tab="tokens">Tokens</button>
+      <button data-tab="race">Race ⚡</button>
+      <button data-tab="about">Language</button>
+    </nav>
+    <div class="panel" id="panel-output">
+      <div id="runinfo" class="runinfo">Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to compile and run.</div>
+      <pre id="out"></pre>
+    </div>
+    <div class="panel hidden" id="panel-wat"></div>
+    <div class="panel hidden" id="panel-binary">
+      <div id="legend" class="legend"></div>
+      <div class="bin">
+        <div id="hex" class="hex"></div>
+        <aside id="inspector" class="inspector"><p class="dim">Hover a byte. Every byte in the module is annotated with what it means and the source span that produced it.</p></aside>
+      </div>
+    </div>
+    <div class="panel hidden" id="panel-ast"></div>
+    <div class="panel hidden" id="panel-tokens"></div>
+    <div class="panel hidden" id="panel-race">
+      <p>Runs the program twice in a Web Worker: once as the compiled WebAssembly module, once on Kiln's tree-walking reference interpreter (same AST, same semantics: i32 wrap-around, trapping division, bounds-checked heap). Then it checks that both produced byte-identical output — a differential test you can run on any program.</p>
+      <p><button id="race" class="primary">⚡ Start race</button> <span class="dim">Tip: try the “Collatz (benchmark)” example.</span></p>
+      <div id="raceout"></div>
+    </div>
+    <div class="panel hidden prose" id="panel-about"></div>
+  </section>
+</main>
+
+<script src="kiln.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
