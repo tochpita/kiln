@@ -4,6 +4,8 @@
 
 ### ▶ [Try it live](https://tochpita.github.io/kiln/) · [Run the test suite](https://tochpita.github.io/kiln/tests/)
 
+![Hovering bytes of the compiled WebAssembly module highlights the source that produced them](docs/demo.gif)
+
 ```
 fn fib(n: int) -> int {
   if n < 2 { return n; }
